@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
+</head>
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h2>E-Store</h2>
+    <div class="search-container">
+        <input type="text"
+         id="search-input" 
+         placeholder="Search products....">
+        <i class="fas fa-search"></i>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+        Cart(<span id="cart-count">0</span>)
+    </button>
+    </header>
+
+
+    <!-- Navigation Var -->
+
+    <nav class="catagory-filter">
+        <button class="catagory-btn active" data-catagory="all">All</button>
+        <button class="catagory-btn" data-catagory="electronics">Electronics</button>
+        <button class="catagory-btn" data-catagory="fashion">Fashion</button>
+        <button class="catagory-btn" data-catagory="home">Home</button>
+        <button class="catagory-btn" data-catagory="sports">Sports</button>
+    </nav>
+
+    <!-- Main  -->
+     <main>
+        <div class="products-container" id="products-container"></div>
+        <div class="cart-sidebar" id="cart-sidebar">
+            <h2>Your Cart</h2>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-total">
+                <h3>Total: $<span id="cart-total">$0.00</span></h3>
+                <button class="Checkout-btn" onclick="showPaymentModal()">Checkout</button>
+            </div>
+        </div>
+
+        <div class="payment-modal" id="payment-modal">
+            <div class="payment-content">
+               <span class="close-btn" onclick="closePaymentModel()"> &times;</span> 
+               <h2>Payment Details </h2>
+               <div class="payment-methods">
+                <button class="payment-method active" data-method="credit-card">
+                    <i class="fas fa-credit-card"></i>Credit Card
+                </button>
+
+                <button class="payment-method" data-method="paypal">
+                    <i class="fab fa-paypal"></i>Paypal
+                </button>
+                <button class="payment-method" data-method="crypto">
+                    <i class="fas fa-coins"></i>Crypto
+
+                </button>
+               </div>
+               <form id="payment-form" onsubmit="processPayment(event)">
+
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text"
+                           name="cardnumber"
+                           autocomplete="cc-number"
+                           inputmode="numeric"
+                           pattern="[0-9]{16}" 
+                           minlength="16" 
+                           maxlength="16" 
+                           required/>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label >Expairy Date</label>
+                        <input type="month" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" pattern="\d{3}" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Card Holder Name</label>
+                    <input type="text" required>
+                </div>
+                <button type="submit" class="pay-now-btn">
+                    <i class="fas fa-lock"></i>Pay$ <span id="payment-total">0</span>
+                </button>
+               </form>
+               <div class="paymnet-processing" id="paymnet-processing">
+                <div class="spinner"></div>
+                <p>Processing payment</p>
+               </div>
+               <div class="payment-success" id="payment-success">
+                <i class="fas fa-check-circle"></i>
+                <h3>Payment Successful!!</h3>
+                <p>Thanks for Your purchese</p>
+               </div>
+            </div>
+        </div>
+     </main>
+    <script src="scripts.js"></script>
+</body> 
+</html>
